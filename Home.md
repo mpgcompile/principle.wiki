@@ -1,4 +1,3 @@
-Welcome to the principle wiki!
 一  HashMap
 
    1、jdk1.7数组+链表（16个元素）,jdk1.8数组+链表（8个元素）+红黑树
