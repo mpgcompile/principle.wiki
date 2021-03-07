@@ -1,31 +1,50 @@
-一  HashMap
+一  SharedPreference
 * 
-   1、jdk1.7数组+链表（16个元素）,jdk1.8数组+链表（8个元素）+红黑树
-   2、扩容机制，出现hash碰撞且到达0.75因子
-   3、put源码 -new HashMapEntry(),在每个数组元素上都有一个链表结构，当数据被Hash后，得到数组下标，把数据放在对应下标元素的链表上
+   1、commit相对于apply效率较低，commit直接是向物理介质写入内容，而apply是先同步将内容提交到内存，然后再异步向物理介质写入内容。
+   2、apply没有返回值，异步操作，第一部写入内存，第二步写入物理磁盘。commit同步操作，有返回值。
 
-二  Binder和Linux进程通讯
+二  HashMap
 * 
-   1、Binder基于C/S架构：Client、Server、Binder驱动 ServiceMannager.
-   2、Binder负责client请求转发到serve中执行，并将server返回数据 ->client
-   3、ServiceManager使Binder驱动能够转发给具体的Server
-   4、server向ServiceManager注册，client向sm请求server的binder引用，拿到数据之后 binder驱动->通信 server返回数据
+   1、jdk1.7数组+链表（16个元素）,jdk1.8数组+链表（8个元素）+红黑树。
+   2、扩容机制，出现hash碰撞且到达0.75因子。
+   3、put源码 -new HashMapEntry(),在每个数组元素上都有一个链表结构，当数据被Hash后，得到数组下标，把数据放在对应下标元素的链表上。
+
+三  Binder和Linux进程通讯
+* 
+   1、Binder基于C/S架构：Client、Server、Binder驱动 ServiceMannager。
+   2、Binder负责client请求转发到serve中执行，并将server返回数据 ->client。
+   3、ServiceManager使Binder驱动能够转发给具体的Server。
+   4、server向ServiceManager注册，client向sm请求server的binder引用，拿到数据之后 binder驱动->通信 server返回数据。
 * 
  A: Linux进程通讯方式（管道pie 信号量 消息队列 共享内存 socket）
  B: 为什么选用Binder作为Android IPC机制呢?
 * 
    1、从性能来说，管道、消息队列、Socket对数据都会进行两次拷贝，耗费性能，而Binder只需要一次，对于移动设备来说，性能不得不考虑。
-   2、从架构来看，C/S架构，功能分离明确，稳定性好
+   2、从架构来看，C/S架构，功能分离明确，稳定性好。
    3、最重要的一点，Linux IPC 无法鉴别身份，而Binder 可以鉴别用户进程Uid，给予Android身份机制。
-   4、从语言来说，Linux 是基于C语言面向过程，而Binder是基于Java面向对象来实现的
-
+   4、从语言来说，Linux 是基于C语言面向过程，而Binder是基于Java面向对象来实现的。
+* 
  C: Linux进程原理，两次拷贝（用户空间 - 内核空间 - 用户空间），效率低下 
 * 
    1、发送方将数据放在缓存区中，通过调用系统API进入内核中
    2、内核服务程序在内核空间分配内存，将数据从发送方缓存区复制到内核缓存区
    3、接收方读数据也要提供一块缓存区，内核将数据从内核缓存区拷贝到接收方缓存区并唤醒线程。即完成一次数据发送
-
+* 
  D: Binder采用一种全新策略：由Binder驱动负责管理数据接受缓存，通过实现mmap()创建数据接受的缓存空间
     mmap(NULL, MAP_SIZE, PROT_READ, MAP_PRIVATE, fd, 0);
-    mmap（）返回值是内存映射在用户空间的地址，这段空间为驱动管理，用户不必直接访问（映射类型为PROT_READ，只读映射）
-   
+    mmap（）返回值是内存映射在用户空间的地址，这段空间为驱动管理，用户不必直接访问（映射类型为PROT_READ，只读映射）。
+
+四  系统启动流程
+* 
+   1、BootLoader引导Linux Kernel启动、Android启动。
+   2、BootLoader将系统的软硬件带到一个合适状态、把系统拉起来。
+   3、Linux Kernel启动会初始化环境/驱动，启动init进程。
+   3、init进程是一个由内核启动的用户级进程，执行函数-> rc文件解析->启动ServiceManager（管理 binder service）和Zygote进程。
+   4、zygote进程启动 -> 建立Android运行空间app-process Android Runtime ->虚拟机->zygote main方法->System Service启动->startBootStopService 
+      ->ActivityManagerService。
+   A: 启动加载模式 
+      Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM中运行。
+      目标机上的Bootloader将通过串口或网络等通信手段从开发主机(Host)上下载内核映像和根文件系统映像等到RAM中，然后可再被Bootloader写到目标机上的固态存储媒质中，或者直接进行系统的引导。
+   C: 启动过程  
+      第一阶段主要包含依赖于CPU的体系结构硬件初始化的代码，通常都用汇编语言来实现（基本硬件设备初始化，为第二阶段准备RAM空间）。
+      第二阶段通常用C语言完成，以便实现更复杂的功能，也使程序有更好的可读性和可移植性。
