@@ -10,17 +10,17 @@
    2、Binder负责client请求转发到serve中执行，并将server返回数据 ->client
    3、ServiceManager使Binder驱动能够转发给具体的Server
    4、server向ServiceManager注册，client向sm请求server的binder引用，拿到数据之后 binder驱动->通信 server返回数据
-
+* 
  A: Linux进程通讯方式（管道pie 信号量 消息队列 共享内存 socket）
  B: 为什么选用Binder作为Android IPC机制呢?
-
+* 
    1、从性能来说，管道、消息队列、Socket对数据都会进行两次拷贝，耗费性能，而Binder只需要一次，对于移动设备来说，性能不得不考虑。
    2、从架构来看，C/S架构，功能分离明确，稳定性好
    3、最重要的一点，Linux IPC 无法鉴别身份，而Binder 可以鉴别用户进程Uid，给予Android身份机制。
    4、从语言来说，Linux 是基于C语言面向过程，而Binder是基于Java面向对象来实现的
 
  C: Linux进程原理，两次拷贝（用户空间 - 内核空间 - 用户空间），效率低下 
-
+* 
    1、发送方将数据放在缓存区中，通过调用系统API进入内核中
    2、内核服务程序在内核空间分配内存，将数据从发送方缓存区复制到内核缓存区
    3、接收方读数据也要提供一块缓存区，内核将数据从内核缓存区拷贝到接收方缓存区并唤醒线程。即完成一次数据发送
