@@ -33,9 +33,9 @@
  D: Binder采用一种全新策略：由Binder驱动负责管理数据接受缓存，通过实现mmap()创建数据接受的缓存空间
     mmap(NULL, MAP_SIZE, PROT_READ, MAP_PRIVATE, fd, 0);
     mmap（）返回值是内存映射在用户空间的地址，这段空间为驱动管理，用户不必直接访问（映射类型为PROT_READ，只读映射）。
-
+    
 四  系统启动流程
-* 
+*   
    1、BootLoader引导Linux Kernel启动、Android启动。
    2、BootLoader将系统的软硬件带到一个合适状态、把系统拉起来。
    3、Linux Kernel启动会初始化环境/驱动，启动init进程。
@@ -68,5 +68,7 @@
    1、在ASM代码实现里，最主要的就是访问中模式
    2、classReader是ASM入口：传入一个classvistor，这个vistor实现vistuethod
    3、Instrument是JVM提供的一个可以修改已加载类文件的类库，tansform方法会在类文件被加载时调用
+
+八  Synchronized、Lock、Volatile
 
    
