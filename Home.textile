@@ -75,19 +75,19 @@
    1、synchronized底层是通过监视器的enter和exit实现，monitor监视器锁，线程执行monitor enter指令获取权。
    2、作用方式时锁住的是对象的实例（this）;作用于静态方式时，锁住的是class实例;作用于对象实例时，锁住的是所有调用改对象的方法块。
    3、waitSet(调用wait被阻塞线程);contentionList（竞争队列）;EntryList（有条件成为候选的线程）;Ower(获取资源的线程);!Ower(被释放线程)。
-
+* 
    B：Lock
    1、Lock实现类ReentrantLock,除了完成Synchronized之外提供了请求可响应中断锁、可轮训锁、定时锁等避免死锁的方法。
    2、voidlock;执行此方法，如果锁处于空闲宅状态，当前线程获取别的锁。
-
+* 
    C: Synchronized和Lock比较
    1、都是重入锁，同一线程可以多次获得同一个锁。都保证了锁的可见性和互斥性。
    2、lock是api级别的，乐观并发，同步非阻塞;synchronized是jvm级别的，悲观并非，同步阻塞。
-
+* 
    D: Synchronized和ThreadLock比较
    1、synchronized是通过线程等待，牺牲时间来解决访问冲突。
    2、threadlocal是通过每个线程单独一份存储空间，牺牲空间来解决冲突。具有隔离效果，线程内。Loper、ActivityThread、AMS。
-
+* 
    E: Synchronized和Volatile比较
    1、synchronized保证可见行和原子性；volatile保证可见性，不保证操作的原子性。
    2、可见性：一个线程对共享变量的修改，能够及时被其他线程看到。
