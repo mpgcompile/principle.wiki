@@ -51,3 +51,5 @@
 * 48: 代表、委派 delegate delegate delegate
 * 49: 强调、突出 highlight highlight highlight
 * 50: 抑郁、沮丧 depression depression
+* 51: 署名、签名 signature signature
+* 52: 大气、空气 atmosphere
