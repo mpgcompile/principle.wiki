@@ -53,3 +53,25 @@
 * 50: 抑郁、沮丧 depression depression
 * 51: 署名、签名 signature signature
 * 52: 大气、空气 atmosphere
+* 53: 评价 evaluate
+* 54: 营救 rescue
+* 55: 人格 personality
+* 56: 后者的 later
+* 57: 议会 parliament
+* 58: 忠诚 loyalty
+* 59: 日历 calendar
+* 60: 忽视、宽恕 overlook
+* 61: 争论 debate
+* 62: 弯腰 stoop
+* 63: 牛犊 calf
+* 64: 杰作 masterpiece
+* 65: 裸体 nude
+* 66: 缺陷 handicap
+* 67: 社会精英 elite
+* 68: 淘气的 naughty
+* 69: 认为 deem
+* 70: 渡船 ferry
+* 71: 时差反应 jetlag
+* 72: 羽毛球 badminton
+* 73: 真诚的 heartfelt
+* 74: 芭蕾舞 ballet
