@@ -1,13 +1,13 @@
 
-* 1: 确定 definite definite definite definite 
+* 1: 确定 definite definite definite definite definite
 * 2: 十分小心 cautious cautious cautious cautious cautious
-* 3: 巢、穴 nest nest nest nest nest nest 
+* 3: 巢、穴 nest nest nest nest nest nest nest nest 
 * 4: 本国的、家庭的 domestic domestic domestic
-* 5: 胸腔 chest chest chest chest
+* 5: 胸腔 chest 
 * 6: 反对者 rebel rebel rebel
 * 7: 令人满意的 satisfactory satisfactory satisfactory
 * 8: 航空公司、航线 airline airline airline airline
-* 9: 飞机 aircraft aircraft aircraft
+* 9: 飞机 aircraft aircraft aircraft aircraft aircraft aircraft aircraft
 * 10: 茎、树干 stem stem stem stem
 * 11: 礼券、优惠券coupon coupon coupon
 * 12: 使得、给予 render render render 
