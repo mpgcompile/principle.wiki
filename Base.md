@@ -70,6 +70,7 @@
   C Callable有返回值的的线程
 
   2、四种线程池 (两种开启方式：subumit有返回值、 execute没有)
+
 * 
   A newCachedThreadPool
   B newFixedThreadPool:固定线程数的线程池
@@ -80,6 +81,7 @@
   new - runable - runing - blocked - dead
 
   4、阻塞状态
+
 * 
   A 等待阻塞: 运行线程执行o.wait（），jvm会把该线程放入等待队列
   B 同步阻塞: lock-锁池
