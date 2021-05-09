@@ -1,4 +1,14 @@
 一: 二叉树深度
+   
+    public int treeDepth(TreeNode treeNode) {
+        if (treeNode == null) return 0;
+
+        int left = treeDepth(treeNode.left());
+        int right = treeDepth(treeNode.right());
+
+        return Math.max(left, right);
+    }
+
 
 二: 二叉树前、中、后序
 
