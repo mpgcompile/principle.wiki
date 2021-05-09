@@ -51,7 +51,7 @@
 
 三: 链表环形
 
-   public boolean isCycle(LinkedNode root) {
+    public boolean isCycle(LinkedNode root) {
 
         if (root == null || root.next() == null) return false;
 
@@ -73,7 +73,7 @@
 
 四: 链表反转
 
-  public LinkedNode reverseList(LinkedNode root) {
+    public LinkedNode reverseList(LinkedNode root) {
 
         LinkedNode prev = null;
         LinkedNode curr = root;
@@ -101,9 +101,11 @@
 
 五: 排序
 
+
+
 六: 二分查找
 
-  public static int search(int[] attr, int target) {
+    public static int search(int[] attr, int target) {
         int pivot, left = 0, right = attr.length - 1;
 
         while (left <= right) {
