@@ -80,6 +80,7 @@
    2、classReader是ASM入口：传入一个classvistor，这个vistor实现vistuethod。
    3、Instrument是JVM提供的一个可以修改已加载类文件的类库，tansform方法会在类文件被加载时调用。
 
+
 八  Synchronized、Lock、ThreadLocal、Volatile
 * 
    A: Synchronized
@@ -103,6 +104,11 @@
    1、synchronized保证可见行和原子性；volatile保证可见性，不保证操作的原子性。
    2、可见性：一个线程对共享变量的修改，能够及时被其他线程看到。
    3、原子性：即不可再分了，a=1和retrun a都是原子性，a+=b不是。
+* 
+   F: 阻塞状态
+   1、等待阻塞: 运行线程执行o.wait（），jvm会把该线程放入等待队列
+   2、同步阻塞: lock-锁池
+   3、其它阻塞: 执行sleep或join方法时、或者发生了I/O请求时，jvm会把该线程置为阻塞状态
 
 九  网络七层架构
 * 
