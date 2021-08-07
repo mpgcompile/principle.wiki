@@ -12,13 +12,13 @@
 * 5、两阶段提交,目的：为了两份日志逻辑一致(redo log和binlog都可以用于表示事务的提交状态，而两阶段提交就是让这两个状态保持逻辑上的一致)
 
 三、事物隔离
-  1、隔离性与隔离级别
-*    A: ACID（Atomicity、Consistency、Isolation、Durability，即原子性、一致性、隔离性、持久性）
-*    B: 隔离级别，数据库上有多个事务同时执行，就可能出现脏读、不可重复读、幻读
-  2、事务的启动方式
-*    A: 显式启动事务语句， begin 或 start transaction。配套的提交语句是commit，回滚语句是rollback。
-*    B: set autocommit=0，这个命令会将这个线程的自动提交关掉
-
+*   1、隔离性与隔离级别
+*     A: ACID（Atomicity、Consistency、Isolation、Durability，即原子性、一致性、隔离性、持久性）
+*     B: 隔离级别，数据库上有多个事务同时执行，就可能出现脏读、不可重复读、幻读
+*   2、事务的启动方式
+*     A: 显式启动事务语句， begin 或 start transaction。配套的提交语句是commit，回滚语句是rollback。
+*     B: set autocommit=0，这个命令会将这个线程的自动提交关掉
+ 
 四、深入浅出的索引
 * 1、hash表、有序数组和搜索树
    hash数组适用于等值查询场景，有序数组在等值查询和范围查询都是优秀，有序数组索引只是适应于静态存储引擎中
