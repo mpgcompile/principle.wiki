@@ -72,7 +72,7 @@
 *  B: 都关注脏页的数据，尽量不要让他经常接近75%
 *  C: InnoDB中，innodb_flush_neighbors参来控制这个行为，值为1的时候会有连坐机制，值为0时候表示不找邻居，自己刷自己。
       如果SSD这类IOPS较高的话，建议设置成0。因为这个时候IOPS往往不是瓶颈，而只刷自己，就能更快的执行完必要的刷脏页的操作，减少SQL语句的响应时间。
-*  D: 在MySQL8.0中，innodb_flush_neighbors参数的默认值就已经是0可了。
+*  D: 在MySQL8.0中，innodb_flush_neighbors参数的默认值就已经是0了。
     
 
 
