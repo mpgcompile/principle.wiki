@@ -93,7 +93,12 @@
    B: 用随机函数生成一个最大值到最小值数 X = (M-N)*rand() + N;
    C: 取不小于X的第一个ID的行。
 
-    
-
-
+十二、为什么我只查一行的语句，也执行这么慢 
+* 1、查询长时间不返回
+*  A: 等MDL锁：有一个线程正在表t上请求或持有MDL锁，把select语句堵住了。
+*  B: 等flush。
+*  C: 等行锁。
+* 2、查询慢
+*  A: 一致性读 select * from t where id=1，会比较慢。
+*  B: 当前读：select * from t where id=1 lock in share mode会直接定位到id=1的行，所有更加快。
  
