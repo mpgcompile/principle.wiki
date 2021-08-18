@@ -101,4 +101,8 @@
 * 2、查询慢
 *  A: 一致性读 select * from t where id=1，会比较慢。
 *  B: 当前读：select * from t where id=1 lock in share mode会直接定位到id=1的行，所有更加快。
+
+十三、MySQL有哪些“饮鸩止渴”提高性能的方法
+* 1、先处理掉那些占着链接不工作的线程
+* 2、减少连接过程的消耗
  
