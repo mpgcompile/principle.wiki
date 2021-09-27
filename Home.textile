@@ -12,6 +12,11 @@
      E: SystemServer收到请求之后，通过binder向App进程发送handlerBindApplication(初始化application并调用onCreate)和scheduleLaunchActivity请求（创建Activity）。
      F: App进程binder线程收到请求之后，通过hander向主线程发送绑定application和创建activity的消息。
      E: 主线程收到消息之后，创建Application并调用onCreate，创建目标的Activity并调用onCreate。
+*  4、activity启动机制
+      A: 通过IPC调用AMS的startActivity，然后在ActivityThread的HandleLanchActivity先初始化window，实际就是phonewindow然后调用onCreate。
+      B: setContentView初始化decorView,decoview是phonewindow变量继承自FrameLayout。
+      C: decorview是根布局里面有一个ContentViewGroup是加载layout的。
+      D: 加载layout之后，透过windowmanager把window添加进去显示到界面上。
   
 
 一  SharedPreference
