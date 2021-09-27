@@ -17,6 +17,9 @@
       B: setContentView初始化decorView,decoview是phonewindow变量继承自FrameLayout。
       C: decorview是根布局里面有一个ContentViewGroup是加载layout的。
       D: 加载layout之后，透过windowmanager把window添加进去显示到界面上。
+
+一 PMS
+*  3、APK安装过程
   
 
 一  SharedPreference
