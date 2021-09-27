@@ -1,3 +1,19 @@
+一 AMS
+*  1、ActivityThread源码
+*     ActivityThread的main方法是一个App的真正的入口，MainLooper在main方法创建.
+      main方法做了一些looper、和handler的初始化
+*  2、ActivityThread和AMS之间的通信
+*    AMS通过attachApplication将ApplicationThread绑定到AMS.ApplicationThread是ActivityThread私有内部类，实现了IBinder接口，用于ActivityThread和AMS进程间的通信。
+*  3、app的启动机制
+     A: Launcher的startActivity，通过Binder通信，调用SystemServer进程中的AMS的startActivity方法
+     B: SystemServer收到请求之后向zygote发送创建进程的请求.
+     C: zygote进程fork出App进程执行ActivityThread的main方法，looper初始化，创建ActivityThread，handler初始化。
+     D: App进程中通过Binder向SystemServer发送创建attachApplication。
+     E: SystemServer收到请求之后，通过binder向App进程发送handlerBindApplication(初始化application并调用onCreate)和scheduleLaunchActivity请求（创建Activity）。
+     F: App进程binder线程收到请求之后，通过hander向主线程发送绑定application和创建activity的消息。
+     E: 主线程收到消息之后，创建Application并调用onCreate，创建目标的Activity并调用onCreate。
+  
+
 一  SharedPreference
 * 
    1、commit相对于apply效率较低，commit直接是向物理介质写入内容，而apply是先同步将内容提交到内存，然后再异步向物理介质写入内容。
