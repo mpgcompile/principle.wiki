@@ -145,3 +145,16 @@
         }
         s2.pop();
     }
+
+八：最长子数组求和
+
+  public int maxArray(int[] nums){
+     int res = nums[0];
+
+     for(int i = 1; i < nums.length; i++) {
+         nums[i] += Math.max(nums[i - 1], 0);
+         res = Math.max(res, nums[i]);
+     }
+
+    return res;
+  }
