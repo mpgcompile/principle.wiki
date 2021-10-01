@@ -26,6 +26,7 @@
       D: ApplicationPackageManager：客户端。PackageManager实现类，通过内部的mPM变量参与Binder通信。
 *  2、PMS的启动
       A: PMS是在systemServer启动之后，是在startBootstartService启动的
+      B: PackageManagerService.main():中才是真正启动PMS的服务，初始化PMS,注册服务
 *  3、APK安装过程
       A: InstallStart->PackageInstallerActivity->InstallInstalling
       B: onCreate()创建安装会话,返回sessionid
