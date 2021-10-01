@@ -19,9 +19,25 @@
       D: 加载layout之后，透过windowmanager把window添加进去显示到界面上。
 
 一 PMS
+*  1、PMS的结构
+      A: IPackageManager.aidl：接口，定义了服务端和客户端之间通信的函数方法。
+      B: PackageManagerService：服务端。继承IPackageManager.Stub，继承Binder。
+      C: PackageManager：抽象类
+      D: ApplicationPackageManager：客户端。PackageManager实现类，通过内部的mPM变量参与Binder通信。
+*  2、PMS的启动
+      A: PMS是在systemServer启动之后，是在startBootstartService启动的
 *  3、APK安装过程
+      A: InstallStart->PackageInstallerActivity->InstallInstalling
+      B: onCreate()创建安装会话,返回sessionid
+      C: 创建安装会话，进一步安装。onResume mInstallingTask.execute
+      D: PackageInstaller.Session.commit()发送安装
+      E: 通过Handler发送了MSG_COMMIT消息，进程间通信
+      F: 通过mPm.installStage进入PMS处理
+      G: 通过Handler发送INIT_COPY消息，拷贝APK进一步安装（startCopy()），拷贝安装路径
+      H: copyFile，拷贝完成之后执行processPendingInstall,开始真正的安装
+      I: installerPackageLI检查包的完整性、SDK版本、签名、共享库、设置权限等等，检查安装环境是否满足等。进一步安装
+      J: 最终通过binder进入install进程，安装完成
   
-
 一  SharedPreference
 * 
    1、commit相对于apply效率较低，commit直接是向物理介质写入内容，而apply是先同步将内容提交到内存，然后再异步向物理介质写入内容。
