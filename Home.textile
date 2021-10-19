@@ -207,6 +207,14 @@
    4、<? extends E> 声明类型的上限，类型可能是指定类型，也有可能是此类型的子类
    5、<? super E> 声明类型的下限，类型可能是指定类型，也有可能是此类型的父类
 
+十五 JNI基础
+*   
+   1、jni原理 
+     A：JavaVM：是java虚拟机在JNI层的代表,jni全局只有一个
+     B：JNIEnv: javavm在线程中的代码，每个线程只有一个，jni可能有很多jnienv
+        a：调用java函数：jnieny代表了java执行环境,能够使用jnieny调用java代码
+        b: 操作java代码: java对象传入jni层就是jobject
+
  
 
 
