@@ -215,6 +215,11 @@
         a：调用java函数：jnieny代表了java执行环境,能够使用jnieny调用java代码
         b: 操作java代码: java对象传入jni层就是jobject
 
+十六 Okio
+
+*  1、以Segment作为存储结构，移动segment引用，不用copy数据（一个缓冲区到另一个缓冲区）。
+*  2、segment能通过split()进行分割，可实现数据共享。
+*  3、Source对应输入流，Sink对应输出流
  
 
 
