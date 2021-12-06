@@ -220,6 +220,11 @@
 *  1、以Segment作为存储结构，移动segment引用，不用copy数据（一个缓冲区到另一个缓冲区）。
 *  2、segment能通过split()进行分割，可实现数据共享。
 *  3、Source对应输入流，Sink对应输出流
+
+十七 BroadCast
+*  1、LocalBroadCast是应用内，基于Handler实现的通讯。
+*  2、BroadCast是全局的。基于Binder实现通讯。
+*  3、静态注册会一直存在，动态则是代码注册和注销。
  
 
 
