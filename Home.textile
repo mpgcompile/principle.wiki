@@ -225,6 +225,11 @@
 *  1、LocalBroadCast是应用内，基于Handler实现的通讯。
 *  2、BroadCast是全局的。基于Binder实现通讯。
 *  3、静态注册会一直存在，动态则是代码注册和注销。
+
+十八 Camera
+
+*  1、相机模组由镜头(lens),传感器(sensor),图像处理芯片(backend ic) 数字信号处理芯片(DSP),软板(fpc)
+
  
 
 
