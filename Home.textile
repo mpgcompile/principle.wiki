@@ -236,11 +236,12 @@
       d: Driver层，驱动层，数据由硬件到驱动层处理，驱动层接受HAL层数据以及传递Sensor数据到HAL层
 *  3、交互流程
       a: 调用API通知Framework Native Service CameraServer去connect HAL继而打开Camera硬件sensor
-      b: openCamera成功之后会回调从CameraServer通知到App，之后startPreview
-      c: CameraServer初始化时，开启一个死循环线程等待来接受request
-      d: CameraServer将request交到HAL层处理，得到HAL处理结果后取出该request的result中的buffer交给app中的surface容器
-      e: 如果是Capture Request则将收到的buffer交给ImageRender的Surface容器
-      f: Surface本质是BufferQueue的使用者和封装者，当CameraServer中的App设置的Surface容器被填满了BufferQueue机制将会通知应用
+      b: openCamera成功之后会回调从CameraServer通知到App，之后startPreview-CameraCaptureSession-ConfigureStream
+      c: ConfigureStream,该步就是将控件如GLSurfaceView,ImageRender等中的Surface容器给到CameraServer
+      d: CameraServer初始化时，开启一个死循环线程等待来接受request
+      e: CameraServer将request交到HAL层处理，得到HAL处理结果后取出该request的result中的buffer交给app中的surface容器
+      f: 如果是Capture Request则将收到的buffer交给ImageRender的Surface容器
+      g: Surface本质是BufferQueue的使用者和封装者，当CameraServer中的App设置的Surface容器被填满了BufferQueue机制将会通知应用
          Preview控件中的Surface内容将通过View提供到SurfaceFlinger中进行最终的合成显示，即预览；而ImageRender中的Surface被填满了，这就是保存成图片。即拍照
 
  
