@@ -144,7 +144,7 @@
    E: Synchronized和Volatile比较
    1、synchronized保证可见行和原子性；volatile保证可见性，不保证操作的原子性。
    2、可见性：一个线程对共享变量的修改，能够及时被其他线程看到。
-   3、原子性：即不可再分了，a=1和retrun a都是原子性，a+=b不是。
+   3、原子性：即不可再分了，a=1和return a都是原子性，a+=b不是。
 * 
    F: 阻塞状态
    1、等待阻塞: 运行线程执行o.wait（），jvm会把该线程放入等待队列
@@ -229,6 +229,19 @@
 十八 Camera
 
 *  1、相机模组由镜头(lens),传感器(sensor),图像处理芯片(backend ic) 数字信号处理芯片(DSP),软板(fpc)
+*  2、Camera主体分为四层
+      a: 应用层，调用AOSP提供的接口。这些借口通过Binder与Framework层的相机服务进行交互
+      b: Framework层，承上启下，上与应用层交互，下与HAL交互
+      c: HAL层，硬件抽象层，由vendor自己实现
+      d: Driver层，驱动层，数据由硬件到驱动层处理，驱动层接受HAL层数据以及传递Sensor数据到HAL层
+*  3、交互流程
+      a: 调用API通知Framework Native Service CameraServer去connect HAL继而打开Camera硬件sensor
+      b: openCamera成功之后会回调从CameraServer通知到App，之后startPreview
+      c: CameraServer初始化时，开启一个死循环线程等待来接受request
+      d: CameraServer将request交到HAL层处理，得到HAL处理结果后取出该request的result中的buffer交给app中的surface容器
+      e: 如果是Capture Request则将收到的buffer交给ImageRender的Surface容器
+      f: Surface本质是BufferQueue的使用者和封装者，当CameraServer中的App设置的Surface容器被填满了BufferQueue机制将会通知应用
+         Preview控件中的Surface内容将通过View提供到SurfaceFlinger中进行最终的合成显示，即预览；而ImageRender中的Surface被填满了，这就是保存成图片。即拍照
 
  
 
