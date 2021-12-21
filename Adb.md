@@ -35,5 +35,8 @@
 11、查看正在运行的service
 *   adb shell dumpsys activity services []
 
+12、查看已安装的包名
+* adb shell pm list packages | find "com.tencent.mobileqq"
+
 
 
