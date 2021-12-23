@@ -76,7 +76,7 @@
     mmap（）返回值是内存映射在用户空间的地址，这段空间为驱动管理，用户不必直接访问（映射类型为PROT_READ，只读映射）。
     
 四  系统启动流程 (bootloader是厂商烧录到芯片的一段代码)
-*  0、开启上电之后，BootLoader拿到cpu使用权，之后做一些初始化工作 。最后把cpu使用权交给kernel
+*  0、开机上电之后，BootLoader拿到cpu使用权，之后做一些初始化工作 。最后把cpu使用权交给kernel
    1、BootLoader引导Linux Kernel启动、Android启动。
    2、BootLoader将系统的软硬件带到一个合适状态、把系统拉起来。
    3、Linux Kernel启动会初始化环境/驱动，启动init进程。
