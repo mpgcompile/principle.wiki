@@ -75,14 +75,14 @@
     mmap(NULL, MAP_SIZE, PROT_READ, MAP_PRIVATE, fd, 0);
     mmap（）返回值是内存映射在用户空间的地址，这段空间为驱动管理，用户不必直接访问（映射类型为PROT_READ，只读映射）。
     
-四  系统启动流程
-*   
+四  系统启动流程 (bootloader是厂商烧录到芯片的一段代码)
+*  0、开启上电之后，BootLoader拿到cpu使用权，之后做一些初始化工作 。最后把cpu使用权交给kernel
    1、BootLoader引导Linux Kernel启动、Android启动。
    2、BootLoader将系统的软硬件带到一个合适状态、把系统拉起来。
    3、Linux Kernel启动会初始化环境/驱动，启动init进程。
    3、init进程是一个由内核启动的用户级进程，执行函数-> rc文件解析->启动ServiceManager（管理 binder service）和Zygote进程。
    4、zygote进程启动 -> 建立Android运行空间app-process Android Runtime ->虚拟机->zygote main方法->System Service启动->startBootStopService 
-      ->ActivityManagerService。
+      ->ActivityManagerService。ams开启之后，会遍历所有presistent=true的应用，有就通知zygote开启一个进程
    A: 启动加载模式 
       Bootloader从目标机的某个固态存储设备上将操作系统加载到RAM中运行。
       目标机上的Bootloader将通过串口或网络等通信手段从开发主机(Host)上下载内核映像和根文件系统映像等到RAM中，然后可再被Bootloader写到目标机上的固态存储媒质中，或者直接进行系统的引导。
