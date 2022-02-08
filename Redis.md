@@ -7,6 +7,7 @@
   5. ZSET: 字符串成员与付浮点数分值之间的有序映射，元素的排列顺序由分值的大小来决定。（zadd、zrange、zrangebyscore(获取集合给定范围值内的所有元素)、zrem）
 
 二 Redis常见问题集锦
+*  1、连接拒绝: redis-server(重启服务)
 
 
  
