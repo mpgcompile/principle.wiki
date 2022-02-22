@@ -13,6 +13,10 @@
   adb du -m
 
 5、rm 删除文件 rm -r 删除文件夹
+* A: vi编辑法 vi test.txt
+* B: echo命令法 echo ‘I am a boy’ >> ./test.txt 追加文本
+* C: cat命令法 cat >> ./test.txt <<EOF
+* D: cat编辑法 cat >> ./test.txt
 
 6、查看所有的三方应用 adb shell pm list packages -3
 
